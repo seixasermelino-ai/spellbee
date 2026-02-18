@@ -1,0 +1,201 @@
+:root {
+    --bg-color: #f0f0f0;
+    --primary-color: #f7da21; /* Amarelo tipo Spelling Bee */
+    --center-color: #f7da21;
+    --secondary-color: #e6e6e6;
+    --text-color: #333;
+    --highlight: #000;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    min-height: 100vh;
+}
+
+.container {
+    width: 100%;
+    max-width: 600px;
+    background: white;
+    padding: 20px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+header {
+    text-align: center;
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+.score-board {
+    display: flex;
+    justify-content: space-around;
+    font-size: 1.1rem;
+    margin: 10px 0;
+    padding: 10px;
+    background: #fafafa;
+    border-radius: 8px;
+}
+
+.message {
+    height: 24px;
+    color: #666;
+    font-weight: bold;
+    margin-top: 5px;
+}
+
+/* Área das Letras */
+.hive-container {
+    margin: 20px 0;
+    display: flex;
+    justify-content: center;
+}
+
+.hive {
+    position: relative;
+    width: 250px;
+    height: 250px;
+}
+
+.letter-btn {
+    position: absolute;
+    width: 70px;
+    height: 70px;
+    background-color: var(--secondary-color);
+    border-radius: 50%; /* Faz círculos, mude para 10% para quadrados arredondados */
+    border: none;
+    font-size: 1.5rem;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-transform: uppercase;
+    transition: transform 0.1s;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.letter-btn:active {
+    transform: scale(0.95);
+    background-color: #d4d4d4;
+}
+
+.letter-btn.center {
+    background-color: var(--center-color);
+    color: black;
+    left: 90px;
+    top: 90px;
+    z-index: 2;
+}
+
+/* Posicionamento das 6 letras ao redor (Coordenadas polares manuais) */
+.letter-btn:nth-child(2) { left: 90px; top: 10px; }  /* Topo */
+.letter-btn:nth-child(3) { left: 165px; top: 50px; } /* Topo-Dir */
+.letter-btn:nth-child(4) { left: 165px; top: 130px; }/* Baixo-Dir */
+.letter-btn:nth-child(5) { left: 90px; top: 170px; } /* Baixo */
+.letter-btn:nth-child(6) { left: 15px; top: 130px; } /* Baixo-Esq */
+.letter-btn:nth-child(7) { left: 15px; top: 50px; }  /* Topo-Esq */
+
+/* Controles */
+.current-word {
+    font-size: 2rem;
+    font-weight: bold;
+    text-align: center;
+    height: 50px;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #ddd;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.cursor {
+    animation: blink 1s infinite;
+    border-left: 2px solid black;
+    margin-left: 2px;
+}
+
+@keyframes blink { 50% { opacity: 0; } }
+
+.buttons {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 15px;
+}
+
+button {
+    padding: 12px 20px;
+    border: 1px solid #ccc;
+    background: white;
+    border-radius: 25px;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+button.primary {
+    background-color: black;
+    color: white;
+    border: none;
+}
+
+button.icon-btn {
+    font-size: 1.2rem;
+    padding: 12px;
+}
+
+.link-btn {
+    background: none;
+    border: none;
+    color: #888;
+    text-decoration: underline;
+    font-size: 0.9rem;
+    display: block;
+    margin: 10px auto;
+}
+
+/* Lista de Palavras */
+.results-area {
+    width: 100%;
+    margin-top: 20px;
+    border-top: 1px solid #eee;
+}
+
+#word-list {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+#word-list li {
+    padding: 5px 10px;
+    border-radius: 4px;
+    background: #f0f0f0;
+    text-transform: capitalize;
+}
+
+#word-list li.magic {
+    background-color: #d1fae5;
+    color: #065f46;
+    font-weight: bold;
+    border: 1px solid #34d399;
+}
+
+#word-list li.missing {
+    color: #ef4444; /* Vermelho para palavras não encontradas ao desistir */
+}
+
+/* Responsividade */
+@media (max-width: 400px) {
+    .hive { transform: scale(0.85); }
+    .container { padding: 10px; }
+}

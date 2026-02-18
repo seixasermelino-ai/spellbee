@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>7 Letras - Jogo de Palavras</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>7 Letras</h1>
+            <div class="score-board">
+                <span>Pontuação: <b id="score-val">0</b></span>
+                <span>Encontradas: <b id="found-count">0</b></span>
+            </div>
+            <div id="message-box" class="message">Carregando dicionário...</div>
+        </header>
+
+        <div class="game-area">
+            <!-- Área das letras (O Favo de Mel) -->
+            <div class="hive-container">
+                <div class="hive" id="hive">
+                    <!-- As letras serão geradas via JavaScript -->
+                </div>
+            </div>
+
+            <!-- Inputs e Controles -->
+            <div class="controls">
+                <div class="current-word" id="current-word"></div>
+                
+                <div class="buttons">
+                    <button id="btn-delete">Apagar</button>
+                    <button id="btn-shuffle" class="icon-btn">⟳</button>
+                    <button id="btn-enter" class="primary">Enter</button>
+                </div>
+                
+                <button id="btn-giveup" class="link-btn">Desistir / Revelar</button>
+            </div>
+        </div>
+
+        <div class="results-area">
+            <h3>Palavras Encontradas</h3>
+            <ul id="word-list">
+                <!-- Palavras acertadas aparecerão aqui -->
+            </ul>
+        </div>
+    </div>
+
+    <!-- Carrega a lógica do jogo -->
+    <script src="script.js"></script>
+</body>
+</html>
